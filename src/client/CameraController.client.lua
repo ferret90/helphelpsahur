@@ -10,6 +10,9 @@ local function lockCamera()
 		return
 	end
 
+	-- Keep the same vertical framing while allowing the view to expand
+	-- horizontally on a 16:9 screen instead of cropping the farm.
+	camera.FieldOfViewMode = Enum.FieldOfViewMode.Vertical
 	camera.CameraType = Enum.CameraType.Scriptable
 	camera.FieldOfView = Config.CameraFieldOfView
 	camera.CFrame = CFrame.lookAt(Config.CameraPosition, Config.CameraFocus)
